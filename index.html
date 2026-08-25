@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kota Corner | Loaded, Toasted, Loved 🔥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="brand-logo heading-font" onclick="showPage('home')">
+        🔥 KOTA CORNER
+      </a>
+      <ul class="nav-links">
+        <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+        <li><a onclick="showPage('menu')" id="nav-menu">Menu</a></li>
+        <li><a onclick="showPage('builder')" id="nav-builder">Build-A-Kota</a></li>
+        <li><a onclick="showPage('about')" id="nav-about">About Us</a></li>
+      </ul>
+      <button class="cart-badge-btn" onclick="showPage('cart')">
+        🛒 CART <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <div class="mobile-bottom-nav">
+    <a onclick="showPage('home')" class="mobile-nav-item" id="m-nav-home">
+      <span>🏠</span>Home
+    </a>
+    <a onclick="showPage('menu')" class="mobile-nav-item" id="m-nav-menu">
+      <span>📜</span>Menu
+    </a>
+    <a onclick="showPage('builder')" class="mobile-nav-item" id="m-nav-builder">
+      <span>🍞</span>Build-Kota
+    </a>
+    <a onclick="showPage('about')" class="mobile-nav-item" id="m-nav-about">
+      <span>📍</span>About
+    </a>
+    <a onclick="showPage('cart')" class="mobile-nav-item" id="m-nav-cart">
+      <span>🛒</span>Cart
+    </a>
+  </div>
+
+  <!-- 1. HOME / HERO PAGE -->
+  <section id="page-home" class="page-section active">
+    <div class="hero">
+      <span class="hero-badge">SOSHANGUVE SOUTH'S FINEST 🇿🇦</span>
+      <h1>LOADED. TOASTED. LOVED.</h1>
+      <p>The ultimate street-food experience. Pure township flavor, packed with freshness and crisp chips.</p>
+      <div class="hero-cta-group">
+        <button class="btn-primary" onclick="showPage('builder')">🔥 BUILD YOUR KOTA</button>
+        <button class="btn-secondary" onclick="showPage('menu')">BROWSE MENU</button>
+      </div>
+  </section>
+
+  <!-- 2. MENU PAGE -->
+  <section id="page-menu" class="page-section">
+    <h2 class="heading-font" style="font-size: 2.2rem; color: var(--brand-yellow); margin-bottom: 16px;">KOTA CRAVINGS MENU</h2>
+    
+    <!-- CATEGORY FILTER -->
+    <div class="category-tabs">
+      <button class="tab-btn active" onclick="filterMenu('all', this)">All Items</button>
+      <button class="tab-btn" onclick="filterMenu('combos', this)">Kota Combos</button>
+      <button class="tab-btn" onclick="filterMenu('platters', this)">Platters</button>
+      <button class="tab-btn" onclick="filterMenu('fries', this)">Fries & Relishes</button>
+    </div>
+
+    <div class="menu-grid" id="menu-grid-container">
+      <!-- DYNAMICALLY POPULATED FROM MENU DATA -->
+    </div>
+  </section>
+
+  <!-- 3. BUILD YOUR KOTA PAGE -->
+  <section id="page-builder" class="page-section">
+    <h2 class="heading-font" style="font-size: 2.2rem; color: var(--brand-yellow); margin-bottom: 6px;">BUILD YOUR KOTA 🍞🔥</h2>
+    <p style="color: var(--text-muted); margin-bottom: 20px;">Tap ingredients to stack your dream kota in real-time!</p>
+
+    <div class="builder-container">
+      <!-- LIVE PREVIEW CARD -->
+      <div class="builder-preview-card">
+        <h3 class="heading-font" style="color: var(--brand-yellow);">YOUR KOTA PREVIEW</h3>
+        <div class="kota-visualizer" id="kota-visualizer">
+          <!-- STACKED LAYERS GO HERE -->
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+          <span style="font-size: 1.2rem; font-weight: 800;">TOTAL:</span>
+          <span style="font-size: 1.8rem; font-weight: 900; color: var(--brand-yellow);" id="builder-total-price">R16</span>
+        </div>
+        <button class="btn-primary" style="width: 100%; margin-top: 16px;" onclick="addCustomKotaToCart()">ADD CUSTOM KOTA TO CART 🛒</button>
+      </div>
+
+      <!-- INGREDIENT SELECTOR -->
+      <div>
+        <h3 class="heading-font" style="margin-bottom: 12px; color: var(--text-light);">SELECT EXTRA INGREDIENTS</h3>
+        <div class="ingredient-grid" id="ingredient-selector">
+          <!-- DYNAMICALLY POPULATED -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CART / CHECKOUT PAGE -->
+  <section id="page-cart" class="page-section">
+    <h2 class="heading-font" style="font-size: 2.2rem; color: var(--brand-yellow); margin-bottom: 16px;">YOUR ORDER CART 🛒</h2>
+    <div class="cart-drawer">
+      <div id="cart-items-container">
+        <!-- DYNAMICALLY POPULATED CART -->
+      </div>
+      <div style="margin-top: 20px; border-top: 2px dashed rgba(255,255,255,0.1); padding-top: 16px;">
+        <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 900;">
+          <span>ORDER TOTAL:</span>
+          <span style="color: var(--brand-yellow);" id="cart-total-price">R0</span>
+        </div>
+        <button class="btn-whatsapp" onclick="sendWhatsAppOrder()">
+          📱 PLACE ORDER VIA WHATSAPP
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT PAGE -->
+  <section id="page-about" class="page-section">
+    <h2 class="heading-font" style="font-size: 2.2rem; color: var(--brand-yellow); margin-bottom: 16px;">VISIT KOTA CORNER 📍</h2>
+    <div style="background: var(--bg-card); padding: 24px; border-radius: var(--radius-lg); border: 1px solid rgba(255,255,255,0.1);">
+      <h3 style="color: var(--brand-orange); margin-bottom: 8px;">OUR LOCATION</h3>
+      <p style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px;">19689 ext 10 Soshanguve south</p>
+      
+      <h3 style="color: var(--brand-orange); margin-bottom: 8px;">HIT US UP ON</h3>
+      <p style="margin-bottom: 4px;"><strong>WhatsApp:</strong> 074 208 4897 / 069 738 6732</p>
+      <p style="margin-bottom: 20px;"><strong>Call Direct:</strong> 068 170 3180</p>
+
+      <!-- GOOGLE MAPS EMBED PLACEHOLDER -->
+      <div style="width: 100%; height: 250px; background: #26262b; border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed rgba(255,255,255,0.2);">
+        <span style="font-size: 2rem; margin-bottom: 8px;">🗺️</span>
+        <p style="color: var(--text-muted); font-weight: 600;">[ Google Maps Embed Placeholder ]</p>
+        <p style="font-size: 0.8rem; color: var(--brand-yellow); margin-top: 4px;">19689 ext 10 Soshanguve South</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
