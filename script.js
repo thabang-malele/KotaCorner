@@ -280,7 +280,6 @@
       });
 
       message += `\n*TOTAL: R${total}*\n`;
-      message += `\n📍 *Pickup Location:* 19689 ext 10 Soshanguve South`;
 
       const encodedMessage = encodeURIComponent(message);
       window.open(`https://wa.me/27742084897?text=${encodedMessage}`, '_blank');
