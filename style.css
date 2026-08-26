@@ -392,6 +392,23 @@
       align-items: start;
     }
 
+.google-map {
+  width: 100%;
+  height: 250px;
+  background: #26262b;
+  border-radius: var(--radius-md);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  /* Ensures iframe respects border-radius */
+  position: relative;
+}
+
+.google-map iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+}
+
     @media (max-width: 800px) {
       .builder-container {
         grid-template-columns: 1fr;
