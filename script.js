@@ -270,7 +270,7 @@
         return;
       }
 
-      let message = "🔥 *NEW ORDER - KOTA CORNER* 🔥\n\n";
+      let message = "*NEW ORDER - KOTA CRAVINGS*\n\n";
       let total = 0;
 
       cart.forEach(item => {
@@ -282,5 +282,5 @@
       message += `\n*TOTAL: R${total}*\n`;
 
       const encodedMessage = encodeURIComponent(message);
-      window.open(`https://wa.me/27815014718?text=${encodedMessage}`, '_blank');
+      window.open(`https://wa.me/27742084897?text=${encodedMessage}`, '_blank');
     }
